@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESL学习平台可行性研究 | 郭洁如</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --white: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            line-height: 1.8;
+            color: var(--dark);
+            background: var(--light);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: var(--white);
+            padding: 3rem 10%;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--white);
+            text-decoration: none;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+        
+        .back-link:hover {
+            opacity: 1;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 10%;
+        }
+        
+        .section {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .section h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .stat-card {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-card .number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .stat-card .label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .highlight-list {
+            list-style: none;
+        }
+        
+        .highlight-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--light);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+        }
+        
+        .highlight-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .highlight-list i {
+            color: var(--primary);
+            margin-top: 0.3rem;
+        }
+        
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .tech-tag {
+            background: var(--light);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--primary);
+        }
+        
+        .findings {
+            background: #f0f9ff;
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .findings h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .findings ul {
+            list-style: none;
+        }
+        
+        .findings li {
+            padding: 0.3rem 0;
+        }
+        
+        .findings li::before {
+            content: '✓ ';
+            color: var(--primary);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+        
+        .doc-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .doc-item {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .doc-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            background: var(--white);
+        }
+        
+        .doc-item i {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .doc-item span {
+            font-size: 0.9rem;
+            color: var(--gray);
+            display: block;
+        }
+        
+        .role-section {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .role-section h3 {
+            color: #d97706;
+            margin-bottom: 1rem;
+        }
+        
+        .role-section ul {
+            list-style: none;
+        }
+        
+        .role-section li {
+            padding: 0.3rem 0;
+        }
+        
+        .role-section li::before {
+            content: '▸ ';
+            color: #d97706;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+        
+        .btn-back {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: var(--primary);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.3s;
+            margin-top: 2rem;
+        }
+        
+        .btn-back:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div style="max-width:1000px;margin:0 auto;text-align:left;">
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i> 返回作品集
+            </a>
+        </div>
+        <h1><i class="fas fa-graduation-cap"></i> ESL学习平台可行性研究</h1>
+        <p>科廷大学硕士学术项目 - 市场调研与数据分析</p>
+    </div>
+    
+    <div class="container">
+        <div class="section">
+            <h2><i class="fas fa-chart-bar"></i> 项目概述</h2>
+            <p>为ESL（英语作为第二语言）教育平台进行市场可行性分析，包括用户调研、竞品分析、数据采集与可视化，为平台开发提供决策支持。</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="number">10+</div>
+                    <div class="label">数据类型</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">500+</div>
+                    <div class="label">调研用户</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">3个</div>
+                    <div class="label">社群运营</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">99%+</div>
+                    <div class="label">用户满意度</div>
+                </div>
+            </div>
+            
+            <h3 style="margin:1.5rem 0 0.5rem;">技术栈</h3>
+            <div class="tech-tags">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">SQL</span>
+                <span class="tech-tag">Tableau</span>
+                <span class="tech-tag">Pandas</span>
+                <span class="tech-tag">Matplotlib</span>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2><i class="fas fa-user-tie"></i> 项目职责</h2>
+            <div class="role-section">
+                <h3>数据采集与清洗</h3>
+                <ul>
+                    <li>设计Python脚本从澳大利亚统计局（ABS）提取10+类数据</li>
+                    <li>从本地学生及教师问卷中采集数据（留学生数量、经济指标、就业趋势）</li>
+                    <li>清洗并标准化数据格式，确保分析准确性</li>
+                </ul>
+            </div>
+            <div class="role-section">
+                <h3>数据分析与可视化</h3>
+                <ul>
+                    <li>使用Pandas进行数据整合与统计分析</li>
+                    <li>识别亚洲国家经济发展与留学生数量间的关键关联</li>
+                    <li>通过Matplotlib和Tableau制作动态可视化图表（热力图、趋势线）</li>
+                </ul>
+            </div>
+            <div class="role-section">
+                <h3>团队管理与汇报</h3>
+                <ul>
+                    <li>制定项目计划，分配任务并监督进度</li>
+                    <li>协调成员意见，解决技术难题</li>
+                    <li>向校方及项目导师汇报研究成果</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2><i class="fas fa-lightbulb"></i> 核心成果</h2>
+            <div class="findings">
+                <h3>数据发现</h3>
+                <ul>
+                    <li>识别GDP增长率与留学申请量的正相关性</li>
+                    <li>建立经济发展指标与留学需求的预测模型</li>
+                    <li>为平台定位提供数据支撑</li>
+                </ul>
+            </div>
+            <div class="findings">
+                <h3>可视化成果</h3>
+                <ul>
+                    <li>制作热力图展示各地区留学趋势</li>
+                    <li>创建趋势线分析长期变化规律</li>
+                    <li>完成项目报告、演示文稿和海报</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2><i class="fas fa-file-alt"></i> 项目文档</h2>
+            <div class="doc-list">
+                <a href="docs/ESL%20Platform%20Presentation.pptx" download class="doc-item" style="text-decoration:none; color:inherit; cursor:pointer;">
+                    <i class="fas fa-file-powerpoint"></i>
+                    <div>
+                        <strong>ESL Platform Presentation</strong>
+                        <span>项目展示PPT (点击下载)</span>
+                    </div>
+                </a>
+                <a href="docs/ESL-Platform-poster-final.pdf" download class="doc-item" style="text-decoration:none; color:inherit; cursor:pointer;">
+                    <i class="fas fa-file-pdf"></i>
+                    <div>
+                        <strong>ESL Platform Poster</strong>
+                        <span>项目海报 (点击下载)</span>
+                    </div>
+                </a>
+                <a href="docs/ESL%20Project%20Mind%20Map%20Brainstorm.pdf" download class="doc-item" style="text-decoration:none; color:inherit; cursor:pointer;">
+                    <i class="fas fa-brain"></i>
+                    <div>
+                        <strong>Mind Map Brainstorm</strong>
+                        <span>思维导图 (点击下载)</span>
+                    </div>
+                </a>
+                <a href="docs/ESL_Project_Gantt_Chart.xlsx" download class="doc-item" style="text-decoration:none; color:inherit; cursor:pointer;">
+                    <i class="fas fa-tasks"></i>
+                    <div>
+                        <strong>Gantt Chart</strong>
+                        <span>项目进度表 (点击下载)</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2><i class="fas fa-tasks"></i> 分析内容</h2>
+            <ul class="highlight-list">
+                <li><i class="fas fa-check-circle"></i>
+                    <div><strong>市场调研</strong> - ESL教育市场需求与竞争分析</div>
+                </li>
+                <li><i class="fas fa-check-circle"></i>
+                    <div><strong>数据采集</strong> - 澳大利亚统计局数据获取</div>
+                </li>
+                <li><i class="fas fa-check-circle"></i>
+                    <div><strong>数据清洗</strong> - 10+类数据标准化处理</div>
+                </li>
+                <li><i class="fas fa-check-circle"></i>
+                    <div><strong>统计分析</strong> - 相关性分析与趋势预测</div>
+                </li>
+                <li><i class="fas fa-check-circle"></i>
+                    <div><strong>可视化</strong> - Tableau动态图表制作</div>
+                </li>
+                <li><i class="fas fa-check-circle"></i>
+                    <div><strong>报告撰写</strong> - 项目报告与成果展示</div>
+                </li>
+            </ul>
+        </div>
+        
+        <div style="text-align:center;">
+            <a href="index.html#portfolio" class="btn-back">
+                <i class="fas fa-arrow-left"></i> 返回作品集
+            </a>
+        </div>
+    </div>
+</body>
+</html>

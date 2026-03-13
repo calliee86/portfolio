@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon产品评论分析 | 郭洁如</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --white: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            line-height: 1.8;
+            color: var(--dark);
+            background: var(--light);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: var(--white);
+            padding: 3rem 10%;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--white);
+            text-decoration: none;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+        
+        .back-link:hover {
+            opacity: 1;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 10%;
+        }
+        
+        .section {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .section h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .stat-card {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-card .number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .stat-card .label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .highlight-list {
+            list-style: none;
+        }
+        
+        .highlight-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--light);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+        }
+        
+        .highlight-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .highlight-list i {
+            color: var(--primary);
+            margin-top: 0.3rem;
+        }
+        
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .tech-tag {
+            background: var(--light);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--primary);
+        }
+        
+        .findings {
+            background: #f0f9ff;
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .findings h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .findings ul {
+            list-style: none;
+        }
+        
+        .findings li {
+            padding: 0.3rem 0;
+        }
+        
+        .findings li::before {
+            content: '✓ ';
+            color: var(--primary);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+        
+        .rating-bar {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 0.5rem 0;
+        }
+        
+        .rating-bar .stars {
+            width: 60px;
+            color: #fbbf24;
+        }
+        
+        .rating-bar .bar {
+            flex: 1;
+            height: 8px;
+            background: var(--light);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .rating-bar .bar-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 4px;
+        }
+        
+        .rating-bar .percent {
+            width: 50px;
+            text-align: right;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .gallery-item {
+            background: var(--light);
+            padding: 0.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            border-radius: 8px;
+        }
+        
+        .doc-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .doc-item {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .doc-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            background: var(--white);
+        }
+        
+        .doc-item i {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .doc-item span {
+            font-size: 0.9rem;
+            color: var(--gray);
+            display: block;
+        }
+        
+        .btn-back {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: var(--primary);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.3s;
+            margin-top: 2rem;
+        }
+        
+        .btn-back:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div style="max-width:1000px;margin:0 auto;text-align:left;">
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i> 返回作品集
+            </a>
+        </div>
+        <h1><i class="fab fa-amazon"></i> Amazon产品评论分析</h1>
+        <p>6,000+条评论数据的情感与评分研究</p>
+    </div>
+    
+    <div class="container">
+        <div class="section">
+            <h2><i class="fas fa-chart-bar"></i> 项目概述</h2>
+            <p>对Amazon平台Polo衬衫品类的产品评论进行深度分析，包括评分分布、情感分析、品牌表现研究等，为产品优化提供数据支持。</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="number">6,320</div>
+                    <div class="label">评论数</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">728</div>
+                    <div class="label">产品数</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">285</div>
+                    <div class="label">品牌数</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">4.53</div>
+                    <div class="label">平均评分</div>
+                </div>
+            </div>
+            
+            <h3 style="margin:1.5rem 0 0.5rem;">技术栈</h3>
+            <div class="tech-tags">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">Pandas</span>
+                <span class="tech-tag">情感分析</span>
+                <span class="tech-tag">Tableau</span>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2><i class="fas fa-star"></i> 评分分布</h2>
+            <div class="rating-bar">
+                <span class="stars">5星</span>
+                <div class="bar"><div class="bar-fill" style="width:69.1%"></div></div>
+                <span class="percent">69.1%</span>
+            </div>
+            <div class="rating-bar">
+                <span class="stars">4星</span>
+                <div class="bar"><div class="bar-fill" style="width:21.0%"></div></div>
+                <span class="percent">21.0%</span>
+            </div>
+            <div class="rating-bar">
+                <span class="stars">3星</span>
+                <div class="bar"><div class="bar-fill" style="width:6.6%"></div></div>
+                <span class="percent">6.6%</span>
+            </div>
+            <div class="rating-bar">
+                <span class="stars">2星</span>
+                <div class="bar"><div class="bar-fill" style="width:0.9%"></div></div>
+                <span class="percent">0.9%</span>
+            </div>
+            <div class="rating-bar">
+                <span class="stars">1星</span>
+                <div class="bar"><div class="bar-fill" style="width:2.5%"></div></div>
+                <span class="percent">2.5%</span>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2><i class="fas fa-lightbulb"></i> 核心发现</h2>
+            <div class="findings">
+                <h3>评分分析</h3>
+                <ul>
+                    <li>整体评分偏高，5星占69.1%，4星占21%</li>
+                    <li>平均评分4.53星，产品满意度较高</li>
+                    <li>1-2星差评仅占3.4%，负面评价较少</li>
+                </ul>
+            </div>
+            <div class="findings">
+                <h3>情感分析</h3>
+                <ul>
+                    <li>平均情感分数0.308，整体偏向正面</li>
+                    <li>5星评论平均情感0.352，1星为-0.001</li>
+                    <li>评分与情感呈强正相关</li>
+                </ul>
+            </div>
+            <div class="findings">
+                <h3>购买行为</h3>
+                <ul>
+                    <li>97.6%为验证购买，评论真实性高</li>
+                    <li>26.7%评论收到有帮助投票</li>
+                    <li>Top品牌: Hanes, Amazon Essentials, Under Armour</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2><i class="fas fa-tasks"></i> 分析内容</h2>
+            <ul class="highlight-list">
+                <li><i class="fas fa-check-circle"></i>
+                    <div><strong>数据清洗</strong> - 去除缺失值、异常值、数据类型标准化</div>
+                </li>
+                <li><i class="fas fa-check-circle"></i>
+                    <div><strong>评分分布分析</strong> - 各星级的数量与占比统计</div>
+                </li>
+                <li><i class="fas fa-check-circle"></i>
+                    <div><strong>情感分析</strong> - 基于文本的情感分数计算</div>
+                </li>
+                <li><i class="fas fa-check-circle"></i>
+                    <div><strong>品牌表现研究</strong> - 按品牌统计评论数量与评分</div>
+                </li>
+                <li><i class="fas fa-check-circle"></i>
+                    <div><strong>验证购买分析</strong> - 真实购买 vs 非验证评论</div>
+                </li>
+                <li><i class="fas fa-check-circle"></i>
+                    <div><strong>有帮助投票分析</strong> - 评论质量与用户互动</div>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2><i class="fas fa-images"></i> 可视化图表</h2>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="images/amazon/amazon_overview.png" alt="评分分布与品牌" style="width:100%;border-radius:8px;">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/amazon/amazon_reviews_analysis.png" alt="热门产品分析" style="width:100%;border-radius:8px;">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/amazon/amazon_sentiment.png" alt="情感分析" style="width:100%;border-radius:8px;">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/amazon/amazon_brand_reviews.png" alt="品牌评论排名" style="width:100%;border-radius:8px;">
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2><i class="fas fa-file-pdf"></i> 下载分析报告</h2>
+            <div class="doc-list">
+                <a href="docs/amazon_review_analysis_report.pdf" download class="doc-item" style="text-decoration:none; color:inherit; cursor:pointer;">
+                    <i class="fas fa-file-pdf"></i>
+                    <div>
+                        <strong>Amazon评论分析报告</strong>
+                        <span>PDF报告 (含完整分析)</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+        
+        <div style="text-align:center;">
+            <a href="index.html#portfolio" class="btn-back">
+                <i class="fas fa-arrow-left"></i> 返回作品集
+            </a>
+        </div>
+    </div>
+</body>
+</html>

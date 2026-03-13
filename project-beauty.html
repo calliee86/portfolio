@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美妆电商用户行为分析 | 郭洁如</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --white: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            line-height: 1.8;
+            color: var(--dark);
+            background: var(--light);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--white);
+            padding: 3rem 10%;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--white);
+            text-decoration: none;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+        
+        .back-link:hover {
+            opacity: 1;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 10%;
+        }
+        
+        .section {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .section h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .stat-card {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-card .number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .stat-card .label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .highlight-list {
+            list-style: none;
+        }
+        
+        .highlight-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--light);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+        }
+        
+        .highlight-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .highlight-list i {
+            color: var(--primary);
+            margin-top: 0.3rem;
+        }
+        
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .tech-tag {
+            background: var(--light);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--primary);
+        }
+        
+        .findings {
+            background: #f0f9ff;
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .findings h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .findings ul {
+            list-style: none;
+        }
+        
+        .findings li {
+            padding: 0.3rem 0;
+        }
+        
+        .findings li::before {
+            content: '✓ ';
+            color: var(--primary);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .gallery-item {
+            background: var(--light);
+            padding: 0.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            border-radius: 8px;
+        }
+        
+        .doc-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .doc-item {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .doc-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            background: var(--white);
+        }
+        
+        .doc-item i {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .doc-item span {
+            font-size: 0.9rem;
+            color: var(--gray);
+            display: block;
+        }
+        
+        .btn-back {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: var(--primary);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.3s;
+            margin-top: 2rem;
+        }
+        
+        .btn-back:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div style="max-width:1000px;margin:0 auto;text-align:left;">
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i> 返回作品集
+            </a>
+        </div>
+        <h1><i class="fas fa-shopping-bag"></i> 美妆电商用户行为分析</h1>
+        <p>基于100万+用户行为数据的深度分析</p>
+    </div>
+    
+    <div class="container">
+        <div class="section">
+            <h2><i class="fas fa-chart-bar"></i> 项目概述</h2>
+            <p>本项目对美妆电商平台的用户行为数据进行深度分析，包括用户留存、转化漏斗、用户价值分层等多个维度，为业务决策提供数据支持。</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="number">100万+</div>
+                    <div class="label">数据记录</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">8,477</div>
+                    <div class="label">用户数</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">70万+</div>
+                    <div class="label">商品数</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">34</div>
+                    <div class="label">省份覆盖</div>
+                </div>
+            </div>
+            
+            <h3 style="margin:1.5rem 0 0.5rem;">技术栈</h3>
+            <div class="tech-tags">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">Pandas</span>
+                <span class="tech-tag">Matplotlib</span>
+                <span class="tech-tag">Seaborn</span>
+                <span class="tech-tag">RFM模型</span>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2><i class="fas fa-lightbulb"></i> 核心发现</h2>
+            <div class="findings">
+                <h3>用户行为分布</h3>
+                <ul>
+                    <li>浏览行为占94.2%，加购2.8%，收藏2.0%，购买1.0%</li>
+                    <li>整体转化率较低，存在优化空间</li>
+                </ul>
+            </div>
+            <div class="findings">
+                <h3>用户留存率</h3>
+                <ul>
+                    <li>1日留存: 70.8% - 用户粘性较高</li>
+                    <li>7日留存: 65.3% - 中期留存稳定</li>
+                    <li>30日留存: 61.5% - 长期用户价值显著</li>
+                </ul>
+            </div>
+            <div class="findings">
+                <h3>用户分层(RFM)</h3>
+                <ul>
+                    <li>VIP客户: 25.8% - 高价值核心用户</li>
+                    <li>潜力客户: 15.0% - 有发展空间的群体</li>
+                    <li>流失风险: 22.0% - 需要重点关注</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2><i class="fas fa-tasks"></i> 分析内容</h2>
+            <ul class="highlight-list">
+                <li><i class="fas fa-check-circle"></i>
+                    <div><strong>数据清洗</strong> - 处理缺失值、异常值、数据类型转换</div>
+                </li>
+                <li><i class="fas fa-check-circle"></i>
+                    <div><strong>DAU/MAU分析</strong> - 日活与月活用户统计</div>
+                </li>
+                <li><i class="fas fa-check-circle"></i>
+                    <div><strong>用户留存分析</strong> - 1/3/7/14/30日留存率计算</div>
+                </li>
+                <li><i class="fas fa-check-circle"></i>
+                    <div><strong>转化漏斗分析</strong> - 浏览→收藏→加购→购买全链路</div>
+                </li>
+                <li><i class="fas fa-check-circle"></i>
+                    <div><strong>RFM用户分层</strong> - Recency/Frequency/Monetary模型</div>
+                </li>
+                <li><i class="fas fa-check-circle"></i>
+                    <div><strong>热销品类分析</strong> - Top10商品类目排名</div>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2><i class="fas fa-images"></i> 可视化图表</h2>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="images/beauty/overview_analysis.png" alt="日活用户趋势" style="width:100%;border-radius:8px;">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/beauty/time_location_analysis.png" alt="时段地域分析" style="width:100%;border-radius:8px;">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/beauty/product_rfm_analysis.png" alt="品类与用户分层" style="width:100%;border-radius:8px;">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/beauty/funnel_analysis.png" alt="转化漏斗" style="width:100%;border-radius:8px;">
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2><i class="fas fa-file-pdf"></i> 下载分析报告</h2>
+            <div class="doc-list">
+                <a href="docs/beauty_ecommerce_analysis_report.pdf" download class="doc-item" style="text-decoration:none; color:inherit; cursor:pointer;">
+                    <i class="fas fa-file-pdf"></i>
+                    <div>
+                        <strong>美妆电商分析报告</strong>
+                        <span>PDF报告 (含完整分析)</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+        
+        <div style="text-align:center;">
+            <a href="index.html#portfolio" class="btn-back">
+                <i class="fas fa-arrow-left"></i> 返回作品集
+            </a>
+        </div>
+    </div>
+</body>
+</html>

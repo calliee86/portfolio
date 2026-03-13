@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>郭洁如 | 数据分析师 Portfolio</title>
+    <meta name="description" content="郭洁如 - 数据分析师 | 7年工作经验 | 科廷大学&悉尼大学双硕士">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --white: #ffffff;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light);
+        }
+        
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover { color: var(--primary); }
+        
+        section { padding: 5rem 10%; }
+        
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--white);
+            padding: 0 5%;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+        
+        .hero p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            opacity: 0.8;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: var(--white);
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin: 0 0.5rem;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .btn-primary { background: var(--primary); color: var(--white); }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--dark);
+        }
+        
+        .section-title span { color: var(--primary); }
+        
+        .about { background: var(--white); }
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: start;
+        }
+        
+        .profile-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem;
+            border-radius: 20px;
+            color: var(--white);
+            text-align: center;
+        }
+        
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+        
+        .contact-info-card {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .contact-info-card p {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+        
+        .about-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 3px;
+            background: var(--primary);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-left: 1.5rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.35rem;
+            top: 0.3rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 3px solid var(--white);
+        }
+        
+        .timeline-item h4 { font-size: 1.1rem; margin-bottom: 0.3rem; }
+        
+        .timeline-item .company {
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+        }
+        
+        .timeline-item .date {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-item ul { list-style: none; font-size: 0.95rem; }
+        
+        .timeline-item li {
+            position: relative;
+            padding-left: 1rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .timeline-item li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+        }
+        
+        .education-section { margin-top: 2rem; }
+        
+        .education-section h3 { margin-bottom: 1rem; }
+        
+        .education-item {
+            background: var(--light);
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .education-item .school { color: var(--gray); font-size: 0.9rem; }
+        
+        .skills { background: var(--light); }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .skill-category h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .skill-category h3 i { color: var(--primary); }
+        
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+        
+        .skill-tag {
+            background: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .portfolio { background: var(--white); }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .project-card {
+            background: var(--light);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .project-img {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--white);
+        }
+        
+        .project-img.img-1 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .project-img.img-2 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .project-img.img-3 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        
+        .project-content { padding: 1.5rem; }
+        
+        .project-content h3 { margin-bottom: 0.5rem; font-size: 1.3rem; }
+        
+        .project-content .tag {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.2rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .project-content p { color: var(--gray); font-size: 0.95rem; margin-bottom: 1rem; }
+        
+        .project-stats { display: flex; gap: 1rem; flex-wrap: wrap; }
+        
+        .project-stats .stat {
+            background: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+        
+        .project-stats .stat strong { color: var(--primary); }
+        
+        .contact {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--white);
+            text-align: center;
+        }
+        
+        .contact .section-title { color: var(--white); }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .contact-item i { font-size: 1.5rem; }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+        
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.3rem;
+            transition: background 0.3s, transform 0.3s;
+            text-decoration: none;
+        }
+        
+        .social-links a:hover {
+            background: var(--white);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            section { padding: 3rem 5%; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#home" class="logo">JR.Data</a>
+        <ul class="nav-links">
+            <li><a href="#home">首页</a></li>
+            <li><a href="#about">关于</a></li>
+            <li><a href="#skills">技能</a></li>
+            <li><a href="#portfolio">作品集</a></li>
+            <li><a href="#contact">联系</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <div>
+            <h1>郭洁如</h1>
+            <h2>数据分析师 | 7年工作经验</h2>
+            <p>澳洲8年留学工作经历，擅长Python、SQL、Tableau、Power BI数据分析，兼具财务会计背景</p>
+            <div>
+                <a href="#portfolio" class="btn btn-primary">查看作品</a>
+                <a href="#contact" class="btn">联系我</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2 class="section-title">关于 <span>我</span></h2>
+        <div class="about-grid">
+            <div class="profile-card">
+                <div class="profile-img"><i class="fas fa-user"></i></div>
+                <h3>郭洁如</h3>
+                <p>数据分析师</p>
+                <p>女 | 31岁 | 7年工作经验</p>
+                <div class="contact-info-card">
+                    <p><i class="fas fa-phone"></i> 13770859769</p>
+                    <p><i class="fas fa-map-marker"></i> 上海</p>
+                </div>
+            </div>
+            <div class="about-content">
+                <h3><i class="fas fa-briefcase"></i> 工作经历</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h4>PTE 1V1辅导老师</h4>
+                        <div class="company">1v1澳洲学科辅导</div>
+                        <div class="date">2023.03 - 至今</div>
+                        <ul>
+                            <li>为学生讲解PTE考试题型，制定学习方案</li>
+                            <li>1v1口语陪练，学生1个月口语最高提分23分</li>
+                        </ul>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>数据与运营专员</h4>
+                        <div class="company">澳洲JB Library</div>
+                        <div class="date">2022.08 - 2024.11</div>
+                        <ul>
+                            <li>一周内熟练掌握Oracle信息系统</li>
+                            <li>累计录入超万本书籍，数据准确率95%+</li>
+                            <li>运用MYOB、Reckon提供记账服务</li>
+                        </ul>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>会计与税务分析师</h4>
+                        <div class="company">Accurate Business and Accounting Services</div>
+                        <div class="date">2020.08 - 2022.08</div>
+                        <ul>
+                            <li>双语技能与客户沟通，提供报税服务</li>
+                            <li>精准计算应纳税额，协助众多客户完成税务申报</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="education-section">
+                    <h3><i class="fas fa-graduation-cap"></i> 教育背景</h3>
+                    <div class="education-item">
+                        <h4>科廷大学 | 计算机科学与技术 硕士</h4>
+                        <div class="school">2022 - 2024</div>
+                    </div>
+                    <div class="education-item">
+                        <h4>悉尼大学 | 金融会计 硕士</h4>
+                        <div class="school">2018 - 2020</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="skills">
+        <h2 class="section-title">专业 <span>技能</span></h2>
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h3><i class="fas fa-chart-line"></i> 数据分析</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">SQL</span>
+                    <span class="skill-tag">Pandas</span>
+                    <span class="skill-tag">NumPy</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3><i class="fas fa-chart-pie"></i> 数据可视化</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Tableau</span>
+                    <span class="skill-tag">Power BI</span>
+                    <span class="skill-tag">Matplotlib</span>
+                    <span class="skill-tag">Seaborn</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3><i class="fas fa-database"></i> 数据库与财务</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">MySQL</span>
+                    <span class="skill-tag">Oracle</span>
+                    <span class="skill-tag">MYOB</span>
+                    <span class="skill-tag">Xero</span>
+                    <span class="skill-tag">SAP</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3><i class="fas fa-language"></i> 语言能力</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">雅思 7.0</span>
+                    <span class="skill-tag">PTE 83</span>
+                    <span class="skill-tag">英语六级</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="portfolio">
+        <h2 class="section-title">项目 <span>作品</span></h2>
+        <div class="projects-grid">
+            <a href="project-beauty.html" class="project-card">
+                <div class="project-img img-1"><i class="fas fa-shopping-bag"></i></div>
+                <div class="project-content">
+                    <span class="tag">电商数据分析</span>
+                    <h3>美妆电商用户行为分析</h3>
+                    <p>基于100万+用户行为数据，进行用户留存、转化漏斗、RFM用户价值分析</p>
+                    <div class="project-stats">
+                        <span class="stat"><strong>100万+</strong> 数据量</span>
+                        <span class="stat"><strong>8,477</strong> 用户数</span>
+                    </div>
+                </div>
+            </a>
+            
+            <a href="project-amazon.html" class="project-card">
+                <div class="project-img img-2"><i class="fab fa-amazon"></i></div>
+                <div class="project-content">
+                    <span class="tag">电商数据分析</span>
+                    <h3>Amazon产品评论分析</h3>
+                    <p>分析6,000+条评论数据，进行情感分析、评分分布、品牌表现研究</p>
+                    <div class="project-stats">
+                        <span class="stat"><strong>6,320</strong> 评论数</span>
+                        <span class="stat"><strong>285</strong> 品牌数</span>
+                    </div>
+                </div>
+            </a>
+            
+            <a href="project-esl.html" class="project-card">
+                <div class="project-img img-3"><i class="fas fa-graduation-cap"></i></div>
+                <div class="project-content">
+                    <span class="tag">学术项目</span>
+                    <h3>ESL学习平台可行性研究</h3>
+                    <p>为ESL教育平台进行市场可行性分析，用户调研，数据分析与可视化</p>
+                    <div class="project-stats">
+                        <span class="stat"><strong>工具:</strong> Python/SQL</span>
+                        <span class="stat"><strong>可视:</strong> Tableau</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2 class="section-title">联系 <span>我</span></h2>
+        <div class="contact-info">
+            <div class="contact-item"><i class="fas fa-phone"></i><span>13770859769</span></div>
+            <div class="contact-item"><i class="fas fa-map-marker"></i><span>上海</span></div>
+        </div>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fas fa-envelope"></i></a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 郭洁如. All rights reserved.</p>
+    </footer>
+</body>
+</html>
